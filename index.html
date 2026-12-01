@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Super Batalha • Liquidez e Endividamento</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eef2fc;color:#111d37;font:700 19px/1.45 system-ui,sans-serif}header,footer{background:#0d1934;color:white}header{padding:14px 18px;text-align:center;font-size:14px;letter-spacing:.05em}main{max-width:770px;margin:auto;padding:20px 14px 115px}.panel{background:white;border-radius:24px;padding:clamp(17px,4vw,34px);box-shadow:0 10px 30px #172b5017}.hero{background:radial-gradient(ellipse at top right,#334bb0 0,transparent 54%),#101c3a;color:white}.hero strong{color:#ffda62}h1{margin:14px 0;font-size:clamp(34px,8vw,64px);line-height:1.06;letter-spacing:-.035em}h2{font-size:clamp(23px,5vw,34px);line-height:1.22;margin:12px 0 20px}p{margin:10px 0 16px}.meta{font-size:15px;color:#394777}.hero .meta{color:#dee6ff}button{font:inherit;cursor:pointer;border:0;border-radius:13px;padding:11px 14px;min-height:46px;background:#e5ebff;color:#17296c}button:focus-visible,summary:focus-visible{outline:3px solid #bd6300;outline-offset:3px}button:disabled{cursor:default;opacity:.5}.primary{background:#243bb3;color:white}.hero .primary{background:#ffda62;color:#111d37}.actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:16px}.options{display:grid;gap:9px;margin:16px 0}.opt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:11px;background:#f2f5ff;border:2px solid #dde5fa;color:#111d37}.opt span:first-child{background:#dce5ff;min-width:35px;text-align:center;border-radius:8px;padding:4px}.opt[aria-pressed=true]{border-color:#283fb8;background:#e3e9ff}.opt.right{background:#dcf7e8;border-color:#18844e}.opt.wrong{background:#ffe7e8;border-color:#bd4050}.opt:disabled{opacity:1}.feedback{margin-top:16px;background:#eeeaff;border-left:6px solid #6a40cd;border-radius:14px;padding:14px}.feedback p{margin-bottom:0}.tip{margin-top:12px;background:#fff0b5;color:#392900;border-radius:12px;padding:12px}.track{height:9px;background:#dfe5f8;border-radius:12px;overflow:hidden;margin:8px 0 20px}.track div{height:100%;background:linear-gradient(90deg,#3041cb,#8b42df);transition:width .2s}footer{position:fixed;bottom:0;width:100%;padding:9px 10px calc(9px + env(safe-area-inset-bottom));z-index:2}nav{display:flex;justify-content:center;gap:7px}nav button{font-size:clamp(13px,3.7vw,17px);padding:8px 11px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}.formula{padding:12px;background:#e2f5ed;color:#104630;border-radius:12px;margin:8px 0}.formula:nth-of-type(even){background:#eee8ff;color:#3c2471}details{margin:14px 0}summary{cursor:pointer}table{width:100%;border-collapse:collapse;font-size:16px}th,td{padding:7px;text-align:left;border-bottom:1px solid #dfe5f8}td{text-align:right;white-space:nowrap}caption{text-align:left;color:#25387c;margin-bottom:4px}a{color:#253bb0}
+</style>
+<header>CURSO DE CONTABILIDADE PROFESSOR MOREIRA</header>
+<main id="app"></main>
+<footer><nav aria-label="Navegação da batalha"><button id="back">← Voltar</button><button id="home">Menu</button><button id="reset">Reiniciar</button><button id="next">Avançar →</button></nav></footer>
+<script>
+'use strict';
+const questions = [
+['Liquidez','Qual índice relaciona o Ativo Circulante ao Passivo Circulante?','Liquidez corrente','Liquidez seca','Liquidez imediata','Liquidez geral','LC = AC ÷ PC. Mede os recursos registrados no curto prazo por real de obrigação de curto prazo.'],
+['Liquidez','Com os dados do balanço-base, qual é a liquidez corrente?','1,67','1,33','0,60','0,71','LC = 500 ÷ 300 ≈ 1,67.',true],
+['Liquidez','Considerando a fórmula da liquidez seca que exclui apenas estoques, calcule o índice do balanço-base.','1,33','1,67','0,17','1,00','LS = (500 − 100) ÷ 300 ≈ 1,33.',true],
+['Liquidez','No balanço-base, qual é a liquidez imediata?','0,17','0,10','0,33','0,60','LI = 50 ÷ 300 ≈ 0,17. São cerca de R$ 0,17 em disponibilidades por R$ 1,00 de dívida de curto prazo.',true],
+['Liquidez','Qual grupo do Ativo Não Circulante integra o numerador da liquidez geral?','Realizável a longo prazo','Imobilizado','Intangível','Investimentos','LG = (AC + RLP) ÷ (PC + PNC). Identifique os valores realizáveis a longo prazo no balanço.'],
+['Liquidez','Qual é a liquidez geral do balanço-base?','1,00','1,25','1,67','1,86','LG = (500 + 200) ÷ (300 + 400) = 1,00.',true],
+['Liquidez','Uma empresa apresenta AC de R$ 480 mil e PC de R$ 320 mil. Qual é o capital circulante líquido (CCL)?','R$ 160 mil','R$ 800 mil','R$ 480 mil','R$ 320 mil','CCL = AC − PC = 480 − 320 = R$ 160 mil.'],
+['Liquidez','Uma empresa apresenta liquidez corrente de 1,50. Qual conclusão pode ser tirada desse dado?','Há R$ 1,50 em ativos circulantes por R$ 1,00 de passivo circulante.','O caixa equivale a 150% do passivo circulante.','A empresa tem garantia de pagar todas as dívidas no vencimento.','O patrimônio líquido é 50% maior que o passivo circulante.','A liquidez corrente compara saldos contábeis. A capacidade efetiva de pagamento depende também dos prazos e da realização dos ativos.'],
+['Endividamento','Qual é o capital de terceiros do balanço-base?','R$ 700 mil','R$ 600 mil','R$ 400 mil','R$ 1.300 mil','CT = PC + PNC = 300 + 400 = R$ 700 mil.',true],
+['Endividamento','Qual percentual do ativo do balanço-base é financiado por terceiros?','53,85%','61,54%','46,15%','116,67%','GE = (700 ÷ 1.300) × 100 ≈ 53,85%.',true],
+['Endividamento','Qual é a composição do endividamento do balanço-base?','42,86%','57,14%','23,08%','53,85%','CE = (300 ÷ 700) × 100 ≈ 42,86%. Essa é a parcela das obrigações exigíveis no curto prazo.',true],
+['Endividamento','No balanço-base, qual é a participação de capitais de terceiros?','116,67%','53,85%','85,71%','42,86%','PCT = (700 ÷ 600) × 100 ≈ 116,67%. São R$ 116,67 de obrigações por R$ 100,00 de capital próprio.',true],
+['Endividamento','Qual é a imobilização do patrimônio líquido no balanço-base?','100,00%','133,33%','75,00%','46,15%','IPL = [(80 + 470 + 50) ÷ 600] × 100 = 100%. O realizável a longo prazo fica fora do numerador.',true],
+['Endividamento','O grau de endividamento é 60% e o ativo total é de R$ 900 mil. Qual é o patrimônio líquido?','R$ 360 mil','R$ 540 mil','R$ 600 mil','R$ 300 mil','CT = 900 × 0,60 = 540. PL = 900 − 540 = R$ 360 mil.'],
+['Endividamento','O capital de terceiros é de R$ 800 mil e a composição do endividamento é 35%. Qual é o passivo não circulante?','R$ 520 mil','R$ 280 mil','R$ 350 mil','R$ 615 mil','PC = 800 × 0,35 = 280. PNC = 800 − 280 = R$ 520 mil.'],
+['Endividamento','Se a participação de capitais de terceiros é de 150% e o PL é R$ 400 mil, qual é o grau de endividamento?','60%','66,67%','40%','150%','CT = 1,50 × 400 = 600. AT = 600 + 400 = 1.000. GE = 600 ÷ 1.000 × 100 = 60%.'],
+['Endividamento','Um financiamento de curto prazo é renegociado integralmente para o longo prazo, pelo mesmo saldo. Qual o efeito sobre a composição do endividamento?','Diminui.','Aumenta.','Permanece igual.','Passa necessariamente a 50%.','O PC diminui e o PNC aumenta pelo mesmo valor. O capital de terceiros permanece igual.'],
+['Operações','Uma companhia com LC de 2,00 compra mercadorias a prazo, com vencimento no curto prazo. Qual o efeito imediato na LC?','Diminui.','Aumenta.','Permanece igual.','Passa exatamente a 1,00.','AC e PC sobem pelo mesmo valor. Exemplo: (200 + 50) ÷ (100 + 50) ≈ 1,67. A razão se aproxima de 1.'],
+['Operações','A empresa paga em caixa parte de uma dívida de curto prazo. Antes do pagamento, a LC era 1,50. O PC continua positivo. O que ocorre com a LC?','Aumenta.','Diminui.','Mantém-se em 1,50.','Cai necessariamente abaixo de 1.','AC e PC caem pelo mesmo valor. Exemplo: (150 − 20) ÷ (100 − 20) = 1,625.'],
+['Operações','O recebimento integral de um cliente do circulante, sem juros ou desconto, tem qual efeito imediato?','Eleva a LI e mantém a LC.','Eleva a LC e reduz a LI.','Reduz a LS e mantém a LI.','Eleva a LG e reduz a LC.','Clientes sai e caixa entra pelo mesmo valor. O AC permanece igual e o disponível aumenta.'],
+['Operações','Uma empresa compra uma máquina à vista com recursos em caixa. Considerando PC positivo, qual é o efeito na liquidez corrente?','Diminui.','Aumenta.','Permanece igual.','Passa necessariamente para zero.','O caixa diminui e o imobilizado aumenta. O AC cai e o PC permanece igual.'],
+['Operações','A empresa obtém empréstimo de longo prazo e recebe o dinheiro em caixa. Qual é o efeito imediato na LC e na CE, considerando PC positivo?','A LC sobe e a CE cai.','A LC cai e a CE sobe.','A LC e a CE sobem.','A LC e a CE permanecem iguais.','O AC aumenta com o caixa. O PNC aumenta com o financiamento. Assim, AC ÷ PC sobe e PC ÷ CT cai.'],
+['Operações','A companhia reclassifica um recebível do longo para o curto prazo pelo mesmo valor. Qual índice permanece igual?','Liquidez geral','Liquidez corrente','Liquidez seca','Capital circulante líquido','O AC aumenta e o RLP diminui em igual valor. A soma AC + RLP permanece igual.'],
+['Desafio final','Uma empresa apresenta LC de 1,80 e LS de 1,25. Seu PC é de R$ 200 mil. Se a diferença entre as fórmulas for apenas o estoque, qual é o seu saldo?','R$ 110 mil','R$ 250 mil','R$ 360 mil','R$ 55 mil','LC − LS = Estoques ÷ PC. Estoques = (1,80 − 1,25) × 200 = R$ 110 mil.'],
+['Desafio final','O ativo total é de R$ 1.000 mil, o GE é de 60%, a CE é de 40% e a LC é de 1,50. Qual é o AC?','R$ 360 mil','R$ 240 mil','R$ 400 mil','R$ 600 mil','AT → CT: 1.000 × 60% = 600. CT → PC: 600 × 40% = 240. PC → AC: 240 × 1,50 = R$ 360 mil.']
+];
+const positions=[1,3,0,2,1,0,3,2,3,1,2,0,2,3,1,0,3,1,2,0,1,2,3,0,1];
+const letters='ABCD';
+const bank=questions.map(([topic,prompt,correct,a,b,c,solution,base],index)=>{
+  const options=[a,b,c];
+  options.splice(positions[index],0,correct);
+  return {topic,prompt,options,correct:positions[index],solution,base};
+});
+const dataRows=[['Disponível',50],['Estoques',100],['Demais ativos circulantes',350],['Ativo Circulante',500],['Realizável a longo prazo',200],['Investimentos',80],['Imobilizado',470],['Intangível',50],['Ativo Não Circulante',800],['Ativo Total',1300],['Passivo Circulante',300],['Passivo Não Circulante',400],['Patrimônio Líquido',600]];
+const balance='<table><caption>Balanço-base • R$ mil</caption><tbody>'+dataRows.map(([label,value])=>'<tr><th scope="row">'+label+'</th><td>'+value.toLocaleString('pt-BR')+'</td></tr>').join('')+'</tbody></table>';
+const formulas=[
+['LC','AC ÷ PC','Recursos de curto prazo por real de dívida de curto prazo.'],
+['LS','(AC − Estoques) ÷ PC','Nesta batalha, a fórmula exclui apenas os estoques. Siga a convenção dada pela banca.'],
+['LI','Disponível ÷ PC','Disponibilidades por real de dívida de curto prazo.'],
+['LG','(AC + RLP) ÷ (PC + PNC)','Recursos realizáveis nos dois prazos em relação ao passivo exigível.'],
+['GE','(CT ÷ AT) × 100','Percentual do ativo financiado por terceiros.'],
+['CE','(PC ÷ CT) × 100','Percentual das obrigações exigíveis no curto prazo.'],
+['IPL','[(Investimentos + Imobilizado + Intangível) ÷ PL] × 100','Percentual do PL correspondente aos ativos desses três grupos.'],
+['PCT','(CT ÷ PL) × 100','Reais de capital de terceiros por R$ 100 de capital próprio.']
+];
+const key='moreira-super-batalha-liquidez-v1';
+const fresh=()=>({index:0,answers:Array(bank.length).fill(null)});
+let state=fresh();
+try {
+  const saved=JSON.parse(localStorage.getItem(key));
+  if(saved && Number.isInteger(saved.index) && saved.index>=0 && saved.index<bank.length && Array.isArray(saved.answers) && saved.answers.length===bank.length && saved.answers.every(a=>a===null || (Number.isInteger(a)&&a>=0&&a<4))) state=saved;
+} catch {}
+let screen='home', selection=null, review=false;
+const started=()=>state.index>0||counts().answered>0;
+const app=document.getElementById('app');
+const byId=id=>document.getElementById(id);
+const save=()=>{try {localStorage.setItem(key,JSON.stringify(state));} catch {}};
+const counts=()=>({
+  answered:state.answers.filter(a=>a!==null).length,
+  correct:state.answers.filter((a,i)=>a===bank[i].correct).length
+});
+function go(target,index=state.index){
+  screen=target;
+  if(target==='question'){state.index=index;selection=null;save();}
+  render();
+  window.scrollTo(0,0);
+  app.querySelector('h1,h2').focus({preventScroll:true});
+}
+function advance(){
+  if(screen==='home'||screen==='formulas'){go('question');return;}
+  if(screen==='question'){
+    if(review){
+      const nextError=state.answers.findIndex((a,i)=>i>state.index&&a!==null&&a!==bank[i].correct);
+      if(nextError!==-1){go('question',nextError);return;}
+    } else if(state.index<bank.length-1){go('question',state.index+1);return;}
+    go('results');
+  }
+}
+function render(preserveDetails=false){
+  const {answered,correct}=counts();
+  byId('back').disabled=screen==='home'||(screen==='question'&&state.index===0);
+  byId('next').disabled=screen==='results';
+  byId('next').textContent=screen==='question'&&(review||state.index===bank.length-1)?'Continuar →':'Avançar →';
+  if(screen==='home'){
+    app.innerHTML='<section class="panel hero"><div class="meta">CONTABILIDADE • CONCURSOS DA ÁREA FISCAL</div><h1 tabindex="-1">Super Batalha<br><strong>Liquidez e Endividamento</strong></h1><p>25 questões de cálculo, interpretação e efeitos das operações sobre os índices.</p><div class="actions"><button class="primary" id="start">'+(started()?'Retomar batalha':'Começar batalha')+'</button><button id="study">Revisar fórmulas</button></div>'+(answered?'<p class="meta">'+answered+' de 25 questões respondidas</p>':'')+'</section><section class="panel" style="margin-top:16px"><h2>Escolha uma etapa</h2><div class="grid"><button data-jump="0">Liquidez</button><button data-jump="8">Endividamento</button><button data-jump="16">Operações</button><button data-jump="23">Desafio final</button><button id="score">Ver placar</button></div></section>';
+    byId('start').onclick=()=>go('question');
+    byId('study').onclick=()=>go('formulas');
+    byId('score').onclick=()=>go('results');
+  } else if(screen==='formulas'){
+    app.innerHTML='<section class="panel"><h2 tabindex="-1">Esquemas fundamentais</h2><p class="meta">AC = Ativo Circulante • PC = Passivo Circulante • PNC = Passivo Não Circulante • RLP = Realizável a Longo Prazo • CT = PC + PNC • AT = Ativo Total • PL = Patrimônio Líquido</p>'+formulas.map(([name,formula,note])=>'<div class="formula"><strong>'+name+' = '+formula+'</strong><br>'+note+'</div>').join('')+'<div class="tip"><strong>Atenção para a prova</strong><br>Na LG, some o RLP ao AC. Na IPL, some investimentos, imobilizado e intangível. Na CE, use o capital de terceiros no denominador.</div><details><summary>Balanço-base da batalha</summary>'+balance+'<p class="meta">O ativo não circulante foi detalhado para permitir o cálculo da LG e da IPL. O GE foi recalculado com o passivo exigível de R$ 700 mil e o ativo total de R$ 1.300 mil.</p></details><p class="meta"><a href="https://agergs.rs.gov.br/upload/arquivos/201910/22161713-20190521103921nota-tecnica-3.pdf">Referência para os indicadores • AGERGS</a></p></section>';
+  } else if(screen==='question'){
+    const i=state.index, q=bank[i], locked=state.answers[i]!==null;
+    if(locked) selection=state.answers[i];
+    const open=preserveDetails && app.querySelector('details')?.open;
+    app.innerHTML='<div class="meta">QUESTÃO '+(i+1)+' DE 25 · '+q.topic.toUpperCase()+'<br>'+correct+' acertos · '+answered+' respondidas</div><div class="track" role="progressbar" aria-label="Questões respondidas" aria-valuemin="0" aria-valuemax="25" aria-valuenow="'+answered+'"><div style="width:'+answered/25*100+'%"></div></div><section class="panel"><h2 tabindex="-1">'+q.prompt+'</h2>'+(q.base?'<details '+(open?'open':'')+'><summary>Consultar balanço-base</summary>'+balance+'</details>':'')+'<div class="options" aria-label="Alternativas">'+q.options.map((option,n)=>{
+      const style=locked?(n===q.correct?'right':n===selection?'wrong':''):'';
+      return '<button class="opt '+style+'" data-option="'+n+'" aria-pressed="'+(n===selection)+'" '+(locked?'disabled':'')+'><span>'+letters[n]+'</span><span>'+option+'</span></button>';
+    }).join('')+'</div>'+(locked?'<div class="feedback" tabindex="-1"><strong>'+(selection===q.correct?'Você acertou!':'Resposta incorreta.')+' Gabarito '+letters[q.correct]+'</strong><p>'+q.solution+'</p></div>'+((answered===10||answered===20)?'<div class="tip">Placar parcial · '+correct+' acertos em '+answered+' respostas.</div>':''):'<button id="confirm" class="primary" '+(selection===null?'disabled':'')+'>Confirmar resposta</button>')+'</section>';
+    app.querySelectorAll('[data-option]').forEach(button=>button.onclick=()=>{
+      selection=Number(button.dataset.option);
+      app.querySelectorAll('[data-option]').forEach(option=>option.setAttribute('aria-pressed',String(option===button)));
+      byId('confirm').disabled=false;
+    });
+    if(!locked) byId('confirm').onclick=()=>{
+      if(selection===null)return;
+      state.answers[i]=selection;save();render(true);app.querySelector('.feedback').focus();
+    };
+  } else {
+    const errors=answered-correct, pending=bank.length-answered;
+    app.innerHTML='<section class="panel hero"><div class="meta">DESEMPENHO</div><h1 tabindex="-1"><strong>'+correct+' / 25</strong> acertos</h1><p>'+errors+' erros · '+pending+' em branco</p><div class="actions">'+(errors?'<button id="errors" class="primary">Rever erros</button>':'')+(pending?'<button id="pending">Responder pendentes</button>':'')+'</div></section><section class="panel" style="margin-top:16px"><h2>Questão por questão</h2><table><thead><tr><th scope="col">Questão</th><th scope="col">Resultado</th></tr></thead><tbody>'+bank.map((q,i)=>'<tr><th scope="row"><button data-jump="'+i+'">'+(i+1)+'</button></th><td>'+(state.answers[i]===null?'Em branco':(state.answers[i]===q.correct?'Acertou':'Errou')+' · '+letters[q.correct])+'</td></tr>').join('')+'</tbody></table></section>';
+    if(errors) byId('errors').onclick=()=>{review=true;go('question',state.answers.findIndex((a,i)=>a!==null&&a!==bank[i].correct));};
+    if(pending) byId('pending').onclick=()=>{review=false;go('question',state.answers.indexOf(null));};
+  }
+  app.querySelectorAll('[data-jump]').forEach(button=>button.onclick=()=>{review=false;go('question',Number(button.dataset.jump));});
+}
+byId('next').onclick=advance;
+byId('home').onclick=()=>{review=false;go('home');};
+byId('reset').onclick=()=>{
+  if(counts().answered && !window.confirm('Apagar as respostas e reiniciar a batalha?'))return;
+  state=fresh();review=false;save();go('home');
+};
+byId('back').onclick=()=>{
+  if(screen==='question'&&state.index>0){
+    const previous=review?state.answers.findLastIndex((a,i)=>i<state.index&&a!==null&&a!==bank[i].correct):state.index-1;
+    if(previous>=0) go('question',previous); else go('results');
+  } else if(screen==='results'){review=false;go('question');}
+  else go('home');
+};
+render();
+</script>
+</html>
